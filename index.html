@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>هدية خاصة جداً 🤍</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0e0718;
+            --bg-mid: #240e36;
+            --card-bg: rgba(255, 255, 255, 0.075);
+            --card-border: rgba(255, 194, 214, 0.24);
+            --rose-main: #ff6b9d;
+            --rose-soft: #ffc2d4;
+            --gold-accent: #ffd89b;
+            --text-main: #fff9fc;
+            --text-muted: #dfd3e8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: radial-gradient(circle at 20% 15%, #3a124d 0%, var(--bg-mid) 45%, var(--bg-dark) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px 14px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* هالات ضوئية ناعمة في الخلفية */
+        .ambient-glow {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(85px);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .glow-1 {
+            width: 280px;
+            height: 280px;
+            background: rgba(255, 107, 157, 0.24);
+            top: -60px;
+            right: -60px;
+        }
+
+        .glow-2 {
+            width: 260px;
+            height: 260px;
+            background: rgba(255, 216, 155, 0.14);
+            bottom: -70px;
+            left: -60px;
+        }
+
+        /* طبقة القلوب والنجوم المتساقطة */
+        .floating-layer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .floating-item {
+            position: absolute;
+            top: -40px;
+            opacity: 0;
+            animation: fallDown linear infinite;
+            user-select: none;
+        }
+
+        @keyframes fallDown {
+            0% {
+                transform: translateY(-40px) rotate(0deg) scale(0.85);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.65;
+            }
+            85% {
+                opacity: 0.65;
+            }
+            100% {
+                transform: translateY(110vh) rotate(260deg) scale(1.05);
+                opacity: 0;
+            }
+        }
+
+        /* البطاقة الرئيسية */
+        .container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 460px;
+            background: var(--card-bg);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 32px 22px 28px;
+            text-align: center;
+            box-shadow:
+                0 24px 60px rgba(0, 0, 0, 0.58),
+                inset 0 1px 0 rgba(255, 255, 255, 0.18);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--gold-accent);
+            background: rgba(255, 216, 155, 0.12);
+            border: 1px solid rgba(255, 216, 155, 0.28);
+            margin-bottom: 16px;
+            letter-spacing: 0.2px;
+        }
+
+        .icon-header {
+            font-size: 3.6rem;
+            line-height: 1.1;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 8px 18px rgba(255, 107, 157, 0.35));
+            animation: gentleFloat 3.4s ease-in-out infinite;
+        }
+
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-9px); }
+        }
+
+        h1.calligraphy-title {
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 2.05rem;
+            font-weight: 700;
+            line-height: 1.45;
+            margin-bottom: 12px;
+            background: linear-gradient(120deg, #ffffff 10%, var(--rose-soft) 55%, var(--gold-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 14px 0 22px;
+            color: var(--rose-soft);
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(to left, transparent, rgba(255, 194, 214, 0.35), transparent);
+        }
+
+        /* شريط التقدم ورقم السؤال */
+        .quiz-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--rose-soft);
+            margin-bottom: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            margin-bottom: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--rose-main), #ff9ebb, var(--gold-accent));
+            border-radius: 999px;
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .question-text {
+            font-size: 1.24rem;
+            font-weight: 800;
+            line-height: 1.65;
+            margin-bottom: 22px;
+            color: #ffffff;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-btn {
+            position: relative;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            color: var(--text-main);
+            padding: 15px 18px;
+            border-radius: 16px;
+            font-size: 1.03rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        }
+
+        .option-btn:hover,
+        .option-btn:focus-visible {
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.26), rgba(255, 216, 155, 0.14));
+            border-color: var(--rose-soft);
+            transform: translateY(-2px);
+            outline: none;
+        }
+
+        .option-btn:active {
+            transform: scale(0.98);
+        }
+
+        .start-btn {
+            width: 100%;
+            background: linear-gradient(135deg, var(--rose-main), #ff8fb3 60%, #ffad87);
+            border: none;
+            color: #190822;
+            padding: 15px 28px;
+            border-radius: 18px;
+            font-size: 1.12rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 12px 28px rgba(255, 107, 157, 0.38);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px rgba(255, 107, 157, 0.48);
+        }
+
+        .start-btn:active {
+            transform: scale(0.97);
+        }
+
+        .error-msg {
+            color: #ff94a8;
+            font-size: 0.94rem;
+            margin-top: 16px;
+            min-height: 24px;
+            font-weight: 700;
+        }
+
+        /* صندوق الرسالة النهائية */
+        .final-message-box {
+            text-align: right;
+            background: rgba(12, 5, 22, 0.48);
+            padding: 22px 20px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 194, 214, 0.22);
+            border-right: 4px solid var(--rose-main);
+            line-height: 2.08;
+            font-size: 1.05rem;
+            font-weight: 500;
+            color: #fff8fb;
+            white-space: pre-line;
+            margin-top: 14px;
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .signature-note {
+            margin-top: 18px;
+            font-family: 'Aref Ruqaa', serif;
+            font-size: 1.35rem;
+            color: var(--gold-accent);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .shake {
+            animation: cardShake 0.42s ease-in-out;
+        }
+
+        @keyframes cardShake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-9px); }
+            40% { transform: translateX(9px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-glow glow-1"></div>
+    <div class="ambient-glow glow-2"></div>
+    <div class="floating-layer" id="floating-layer"></div>
+
+    <div class="container" id="card">
+        <!-- شاشة البداية -->
+        <div id="start-screen">
+            <div class="badge">✦ مفاجأة خاصة جداً ✦</div>
+            <div class="icon-header">🎁</div>
+            <h1 class="calligraphy-title">هدية مكتوبة من القلب</h1>
+            <p class="subtitle">
+                قبل أن تفتح الرسالة وتصل إلى الهدية، أمامك أربعة أسئلة سريعة؛ أجب عنها بدقة لتكتمل الحكاية حتى النهاية.
+            </p>
+            <div class="divider">♡</div>
+            <button class="start-btn" onclick="startQuiz()">ابدأ التحدي الآن ✨</button>
+        </div>
+
+        <!-- شاشة الأسئلة -->
+        <div id="quiz-screen" class="hidden">
+            <div class="quiz-meta">
+                <span id="question-counter">السؤال 1 من 4</span>
+                <span>رسالة مشفّرة 🔒</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress"></div>
+            </div>
+            <div class="question-text" id="question-text"></div>
+            <div class="options-container" id="options-container"></div>
+            <div class="error-msg" id="error-msg"></div>
+        </div>
+
+        <!-- شاشة الرسالة النهائية -->
+        <div id="result-screen" class="hidden">
+            <div class="badge">✦ تم فتح الرسالة بنجاح ✦</div>
+            <div class="icon-header">🎂🤍</div>
+            <h1 class="calligraphy-title">إلى رقية في يوم ميلادها</h1>
+            <div class="final-message-box" id="final-message"></div>
+            <div class="signature-note">من قلب مالك إلى رقية 🤍</div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // إعدادات إرسال الإجابات إلى تلغرام
+        // ضع التوكن والـ Chat ID هنا قبل الرفع
+        // ==========================================
+        const TELEGRAM_BOT_TOKEN = "ضع_التوكن_هنا";
+        const TELEGRAM_CHAT_ID = "ضع_الـ_CHAT_ID_هنا";
+
+        const questions = [
+            {
+                question: "السؤال الأول: منو تحبين اكثر؟",
+                options: [
+                    "ميمو 💋",
+                    "حسين ابن الكحبه",
+                    "حماده ابن الزانيه"
+                ],
+                correctIndex: 0
+            },
+            {
+                question: "السؤال الثاني: شنو يعني الج مالك؟",
+                options: [
+                    "شخص عابر",
+                    "صديق",
+                    "اعز انسان بحياتي كلها"
+                ],
+                correctIndex: 2
+            },
+            {
+                question: "السؤال الثالث: شكد نسبة حبج لمالك؟",
+                options: [
+                    "0%",
+                    "50%",
+                    "1000000%"
+                ],
+                correctIndex: 2
+            },
+            {
+                question: "السؤال الرابع والاخير: متحمسه للهديه؟",
+                options: [
+                    "لا",
+                    "افكر",
+                    "متحمسههه كلششش"
+                ],
+                correctIndex: 2
+            }
+        ];
+
+        const secretMessage = `في هذا اليوم وُلدت أجمل فتاة رأتها عيناي، وفي هذا اليوم 2010/12/16 تلألأت النجوم في السماء ترحيباً بمولد فتاتي رقية 🤍
+
+كأن الأيام كانت تتهيأ لتمنح الدنيا هذا النور، وكأن كل ما في هذا العمر من جمال لم يكتمل إلا بحضوركِ. منذ أن عرفتكِ وأنا أدرك أن في القلب موضعاً لا يشبهه أحد، وأن وجودكِ وحده يجعل الثقيل خفيفاً، والبعيد قريباً، والزمان أكثر رحمة وسكينة.
+
+في عيد ميلادكِ لا أتمنى لكِ يوماً عابراً فحسب، بل أتمنى لكِ عاماً يليق بنقاء قلبكِ، عاماً تبتسم فيه الأيام لأجلكِ، وتتحقق فيه أمانيكِ واحدة تلو الأخرى دون تعثر أو انكسار، وتبقى ضحكتكِ عنواناً للفرح والصفاء.
+
+مهما مضت السنون وتبدلت الأحوال، ستبقين في وجداني تلك النعمة التي أحمد الله عليها في كل حين، وسيظل قلبي يحفظ لكِ مكاناً لا يزاحمه فيه أحد.
+
+كل عام وأنتِ بخير يا رقية، ودامت إشراقتكِ تضيء أيامي. 🎂✨`;
+
+        let currentQuestion = 0;
+        let userAnswers = [];
+
+        function createFloatingElements() {
+            const layer = document.getElementById('floating-layer');
+            const symbols = ["🤍", "✨", "🌸", "✦", "💖"];
+            const count = 18;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'floating-item';
+                el.innerText = symbols[i % symbols.length];
+                el.style.left = Math.random() * 100 + "%";
+                el.style.fontSize = (14 + Math.random() * 14) + "px";
+                el.style.animationDuration = (7 + Math.random() * 7) + "s";
+                el.style.animationDelay = (Math.random() * 6) + "s";
+                layer.appendChild(el);
+            }
+        }
+
+        function startQuiz() {
+            document.getElementById('start-screen').classList.add('hidden');
+            document.getElementById('quiz-screen').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('question-counter').innerText = `السؤال ${currentQuestion + 1} من ${questions.length}`;
+            document.getElementById('question-text').innerText = q.question;
+            document.getElementById('error-msg').innerText = "";
+
+            const progressPercent = (currentQuestion / questions.length) * 100;
+            document.getElementById('progress').style.width = progressPercent + "%";
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = "";
+
+            q.options.forEach((option, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.innerText = option;
+                btn.onclick = () => checkAnswer(index);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function checkAnswer(selectedIndex) {
+            const q = questions[currentQuestion];
+            const card = document.getElementById('card');
+
+            if (selectedIndex === q.correctIndex) {
+                userAnswers.push({
+                    question: q.question,
+                    answer: q.options[selectedIndex]
+                });
+
+                currentQuestion++;
+                if (currentQuestion < questions.length) {
+                    loadQuestion();
+                } else {
+                    document.getElementById('progress').style.width = "100%";
+                    sendAnswersToTelegram();
+                    showResult();
+                }
+            } else {
+                document.getElementById('error-msg').innerText = "لا لا مو هذا الجواب، ركزي واختاري صح 😉";
+                card.classList.remove('shake');
+                void card.offsetWidth;
+                card.classList.add('shake');
+            }
+        }
+
+        function sendAnswersToTelegram() {
+            if (
+                !TELEGRAM_BOT_TOKEN ||
+                !TELEGRAM_CHAT_ID ||
+                TELEGRAM_BOT_TOKEN === "ضع_التوكن_هنا" ||
+                TELEGRAM_CHAT_ID === "ضع_الـ_CHAT_ID_هنا"
+            ) {
+                return;
+            }
+
+            const now = new Date().toLocaleString('ar-IQ');
+            let text = `🎁 تم إنهاء تحدي الهدية!\n🕒 الوقت: ${now}\n\n`;
+
+            userAnswers.forEach((item, idx) => {
+                text += `${idx + 1}) ${item.question}\n✅ الإجابة: ${item.answer}\n\n`;
+            });
+
+            fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    chat_id: TELEGRAM_CHAT_ID,
+                    text: text
+                })
+            }).catch(() => {});
+        }
+
+        function showResult() {
+            document.getElementById('quiz-screen').classList.add('hidden');
+            document.getElementById('result-screen').classList.remove('hidden');
+            document.getElementById('final-message').innerText = secretMessage;
+        }
+
+        createFloatingElements();
+    </script>
+</body>
+</html>
